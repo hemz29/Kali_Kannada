@@ -57,11 +57,14 @@ export default async function Save({ searchParams }: { searchParams: Promise<{ s
                 <button className="btn w-full border border-[#747775] bg-white text-ink"><GoogleLogo /> Continue with Google</button>
               </form>
             )}
-            <form action={saveWithEmail} className="flex flex-col gap-3">
+            <details open={!google || Boolean(error)}>
+              {google && <summary className="cursor-pointer list-none text-center text-sm text-muted underline">No Google account? Use email instead</summary>}
+            <form action={saveWithEmail} className={`flex flex-col gap-3 ${google ? "mt-3" : ""}`}>
               <label htmlFor="email" className="font-bold">Parent email</label>
               <input id="email" name="email" type="email" required autoComplete="email" className="h-12 rounded-xl border border-line bg-white px-4 text-lg" placeholder="you@example.com" />
               <button className="btn btn-primary">Save with email</button>
             </form>
+            </details>
             {error && <p className="text-bad">{error}</p>}
           </>
         )}

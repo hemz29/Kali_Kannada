@@ -43,10 +43,14 @@ export async function SignInCard({ mode, sent, error, email = "", fromGuest = fa
               <form action={googleSignIn}>
                 <button className="btn w-full border border-[#747775] bg-white text-ink shadow-sm hover:bg-gray-50"><GoogleLogo /> Continue with Google</button>
               </form>
-              <div className="flex items-center gap-3 text-sm text-muted"><span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" /></div>
+              <p className="text-center text-xs text-muted">One tap, no password, no email to wait for.</p>
             </>
           )}
-          <form action={sendLink} className="flex flex-col gap-2">
+          {/* Google is the easy way in. Email stays for parents without Google (or who signed up by email before):
+              tucked away when Google is on, open when it's off or when an email attempt needs attention. */}
+          <details open={!google || Boolean(problem) || Boolean(email)} className="group">
+            {google && <summary className="cursor-pointer list-none text-center text-sm text-muted underline">No Google account? Use email instead</summary>}
+          <form action={sendLink} className={`flex flex-col gap-2 ${google ? "mt-3" : ""}`}>
             <input type="hidden" name="mode" value={mode} />
             <label htmlFor="email" className="text-sm font-bold">Parent email</label>
             <input id="email" name="email" type="email" required defaultValue={email} autoComplete="email" className="h-12 rounded-xl border border-line bg-white px-4 text-lg" placeholder="you@example.com" />
@@ -54,6 +58,7 @@ export async function SignInCard({ mode, sent, error, email = "", fromGuest = fa
             <SendButton waitSeconds={problem?.wait ?? 0} />
             <p className="text-xs text-muted">No password needed. We email you a link; we only use your email to sign you in.</p>
           </form>
+          </details>
         </div>
       )}
     </div>
